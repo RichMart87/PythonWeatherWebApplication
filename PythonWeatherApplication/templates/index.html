@@ -1,0 +1,73 @@
+﻿<!doctype html>
+<title>Weather App</title>
+<style>
+    body {
+        background: #1565c0;
+        color: #000;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        color: #0d1561;
+    }
+
+    h2, h3 {
+        color: #ffd600;
+    }
+
+    form {
+        background: rgba(255,255,255,0.1);
+        padding: 20px;
+        border-radius: 8px;
+        width: 300px;
+        margin: 40px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    input[type="text"] {
+        width: 90%;
+        padding: 6px;
+        margin: 6px 0;
+        border: 1px solid #ffd600;
+        border-radius: 4px;
+        background: #fffde7;
+        color: #000;
+    }
+
+    input[type="submit"] {
+        background: #ffd600;
+        color: #000;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    p {
+        color: #000;
+    }
+
+    .error {
+        color: #d32f2f;
+        font-weight: bold;
+    }
+</style>
+<h1>Weather Application</h1>
+<h2>Enter Location Information In Fields Below</h2>
+<form method="post">
+    City: <input type="text" name="city_name"><br>
+    State (2 chars): <input type="text" name="state_code"><br>
+    Country: <input type="text" name="country_code"><br>
+    <input type="submit" value="Get Weather">
+</form>
+{% if weather %}
+<h3>Weather in {{ city_name }}, {{ state_code }}</h3>
+<p>Condition: {{ weather }}</p>
+<p>Temperature: {{ temp }}°F</p>
+<p>Feels Like: {{ feels_like }}°F</p>
+{% elif error %}
+<p class="error">{{ error }}</p>
+{% endif %}
