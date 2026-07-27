@@ -55,16 +55,16 @@
         font-weight: bold;
     }
 </style>
-<h1>Weather Application</h1>
+<h1>USA Weather Application</h1>
 <h2>Enter Location Information In Fields Below</h2>
 <form method="post">
-    City: <input type="text" name="city_name"><br>
-    State (2 chars): <input type="text" name="state_code"><br>
-    Country: <input type="text" name="country_code"><br>
+    City (optional): <input type="text" name="city_name" value="{{ city_name }}"><br>
+    State (optional, 2 chars): <input type="text" name="state_code" value="{{ state_code }}" maxlength="2"><br>
+    Postal Code (ZIP): <input type="text" name="postal_code" value="{{ postal_code }}" maxlength="5" required><br>
     <input type="submit" value="Get Weather">
 </form>
 {% if weather %}
-<h3>Weather in {{ city_name }}, {{ state_code }}</h3>
+<h3>Weather for {% if city_name %}{{ city_name }}{% if state_code %}, {{ state_code }}{% endif %} ({{ postal_code }}){% else %}{{ postal_code }}{% endif %}</h3>
 <p>Condition: {{ weather }}</p>
 <p>Temperature: {{ temp }}°F</p>
 <p>Feels Like: {{ feels_like }}°F</p>
